@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مصاريفي">
+<meta name="theme-color" content="#f4ead9">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<title>مصاريفي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+/* one column, phone first: balances, category grid, ranking, log */
+:root{--bg:#f4ead9;--card:#fdf8ee;--fg:#35283f;--mute:#6f6072;--line:#e3d4bd;--accent:#c3a6f2;--ink:#6b43ad;--on:#2a1850;--bad:#a93434;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:Rubik,system-ui,sans-serif;font-size:15px;line-height:1.5}
+main{max-width:520px;margin:auto;padding-block:16px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 8px}
+button,input,select{font:inherit;color:inherit;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:10px 12px;min-width:0}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.primary{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.bal small{color:var(--mute)}
+.bal b{display:block;white-space:pre-line;font-size:21px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.neg{color:var(--bad)}
+.flow{display:block;white-space:pre-line;font-size:12px}
+select{width:100%;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{padding:7px 3px;border-bottom:1px solid var(--line);text-align:start}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cats button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;font-size:13px;line-height:1.3;text-align:center}
+.cats span{font-size:24px}
+.seg{display:flex;gap:6px}.seg button{padding:6px 12px;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:10px}.bar i{display:block;height:100%;background:var(--accent)}
+.item{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0}
+.item div{flex:1;min-width:0;overflow-wrap:anywhere}.item small{display:block;white-space:pre-line;color:var(--mute)}
+.item button{padding:4px 10px;font-size:13px}
+.mute{color:var(--mute)}
+nav{position:fixed;inset:auto 0 0 0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+nav button{border:0;background:none;padding:6px 0;font-size:11px;color:var(--mute);display:flex;flex-direction:column;align-items:center}
+nav i{font-style:normal;font-size:20px}
+nav button[aria-current="page"]{background:#e9ddfa;color:var(--ink);font-weight:700}
+#rank span,#months span,td,th,#catSum{white-space:pre-line}
+.item{flex-wrap:wrap}.item div{flex-basis:150px}
+.pie{width:230px;max-width:100%;aspect-ratio:1;border-radius:50%;margin:8px auto 14px;display:grid;place-items:center}
+.pie div{width:60%;aspect-ratio:1;border-radius:50%;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.3;padding:6px}
+.pie b{font-size:24px}
+#rank .item{flex-wrap:nowrap}#rank .item div{flex-basis:0}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+summary{cursor:pointer;color:var(--ink);font-weight:500;padding:8px 0}
+.amount{display:block;white-space:pre-line;font-weight:700;font-size:14px}
+#verdict{white-space:pre-line}
+h3{font-size:14px;margin:14px 0 6px}
+
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--fg);width:min(440px,calc(100% - 24px));padding:16px}
+dialog::backdrop{background:#0008}
+form{display:flex;flex-direction:column;gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+label input{font-size:16px;color:var(--fg)}
+.err{color:var(--bad);margin:0;font-size:13px}
+body{margin:0;padding-top:env(safe-area-inset-top,0px);min-height:100vh}
+#gate{position:fixed;inset:0;background:var(--bg);z-index:5;display:grid;place-items:center;padding:24px}
+#gate form{width:min(360px,100%)}
+</style>
+</head>
+<body>
+<main>
+<header><h1 data-t="title"></h1><button id="lang"></button></header>
+<p id="status" class="mute" style="margin:0"></p>
+<label><span data-t="period"></span><select id="period"></select></label>
+<section data-tab="home">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div class="bal"><small data-t="balSYP"></small><b id="bSYP">0</b><small class="flow" id="fSYP"></small></div>
+    <div class="bal"><small data-t="balUSD"></small><b id="bUSD">0</b><small class="flow" id="fUSD"></small></div>
+  </div>
+  <div class="two" style="margin-top:8px"><button class="primary" id="addMoney" data-t="addMoney"></button><button id="fix" data-t="fix"></button></div>
+  <button id="swap" data-t="swap" style="width:100%;margin-top:8px"></button>
+</section>
+<section data-tab="spend"><h2 data-t="spend"></h2><div class="cats" id="cats"></div></section>
+<section data-tab="stats">
+  <div class="row" style="margin:12px 0 8px"><h2 style="margin:0" data-t="top"></h2><div class="seg" id="seg"><button data-c="SYP"></button><button data-c="USD">$</button></div></div>
+  <div id="rank"></div>
+</section>
+<section data-tab="stats" id="cmp"><h2 data-t="cmp"></h2>
+  <div class="two"><select id="mA"></select><select id="mB"></select></div>
+  <div id="brief" class="two" style="margin-top:10px"></div>
+  <p id="verdict" style="margin:10px 0;text-align:center;font-weight:700"></p>
+  <details><summary data-t="more"></summary>
+    <div style="overflow-x:auto;margin:10px 0" id="table"></div>
+    <div id="months"></div>
+  </details>
+</section>
+<section data-tab="debts"><h2 data-t="debts"></h2>
+  <h3 data-t="owe"></h3><button id="addOwe" data-t="addDebt"></button><div id="owe"></div>
+  <h3 data-t="owed"></h3><button id="addOwed" data-t="addDebt"></button><div id="owed"></div>
+</section>
+<section data-tab="log"><h2 data-t="log"></h2><div id="log"></div>
+  <button id="signOut" data-t="out" style="width:100%;margin-top:10px;order:9"></button>
+  <div class="two" style="margin-top:14px"><button id="bkOut" data-t="bkOut"></button><button id="bkIn" data-t="bkIn"></button></div></section>
+</main>
+<div id="gate"><form id="login" novalidate>
+  <h1 data-t="title"></h1>
+  <label><span data-t="email"></span><input id="em" type="email" autocomplete="username" dir="ltr"></label>
+  <label><span data-t="pass"></span><input id="pw" type="password" autocomplete="current-password" dir="ltr"></label>
+  <p class="err" id="gErr" role="alert"></p>
+  <button class="primary" data-t="signIn"></button>
+  <button type="button" id="signUp" data-t="signUp"></button>
+  <button type="button" id="forgot" data-t="forgot"></button>
+</form></div>
+<nav id="nav"><button data-go="home"><i>🏠</i><span data-t="tHome"></span></button><button data-go="spend"><i>🛒</i><span data-t="tSpend"></span></button><button data-go="debts"><i>🤝</i><span data-t="tDebts"></span></button><button data-go="stats"><i>📊</i><span data-t="tStats"></span></button><button data-go="log"><i>🧾</i><span data-t="tLog"></span></button></nav>
+<dialog id="catDlg">
+  <div class="row"><h2 id="catT" style="margin:0"></h2><button type="button" id="catClose">✕</button></div>
+  <p id="catSum" class="mute"></p>
+  <button type="button" class="primary" id="catAdd" style="width:100%" data-t="add"></button>
+  <div id="catDue"></div>
+  <div id="catList"></div>
+</dialog>
+<dialog id="bkDlg"><form method="dialog">
+  <p id="bkT" style="margin:0"></p>
+  <textarea id="bkText" rows="7" dir="ltr" style="width:100%;font:12px monospace"></textarea>
+  <p class="err" id="bkErr" role="alert"></p>
+  <div class="two"><button type="button" class="primary" id="bkGo"></button><button data-t="cancel"></button></div>
+</form></dialog>
+<dialog id="dlg"><form id="form" novalidate>
+  <h2 id="dTitle"></h2>
+  <label id="nameL"><span id="nameT"></span><input id="name" maxlength="120" autocomplete="off"></label>
+  <div class="seg" id="prov" hidden><button type="button" data-p="MTN">MTN</button><button type="button" data-p="Syriatel">Syriatel</button></div>
+  <label><span id="amtT"></span><input id="amt" inputmode="decimal" autocomplete="off"><small id="h1"></small></label>
+  <p id="curT" class="mute" style="margin:0" hidden></p>
+  <div class="seg" id="cur"><button type="button" data-c="SYP"></button><button type="button" data-c="USD"></button></div>
+  <div class="seg" id="unit"><button type="button" data-u="old"></button><button type="button" data-u="new"></button></div>
+  <label id="toL" hidden><span id="toT"></span><input id="to" inputmode="decimal" autocomplete="off"><small id="h2"></small></label>
+  <label id="reasonL" hidden><span data-t="reason"></span><input id="reason" maxlength="200" autocomplete="off"></label>
+  <label id="dateL"><span data-t="date"></span><input id="date" type="date"></label>
+  <p class="err" id="err" role="alert"></p>
+  <div class="two"><button class="primary" id="save" data-t="save"></button><button type="button" id="cancel" data-t="cancel"></button></div>
+</form></dialog>
+<script>
+const T={
+ar:{title:"مصاريفي",balSYP:"رصيد الليرة السورية",balUSD:"رصيد الدولار",addMoney:"+ إضافة مبلغ",add:"+ إضافة مصروف",empty:"لا توجد مشتريات في هذه الخانة خلال هذه الفترة.",fix:"تعديل الرصيد",spend:"أين صرفت؟",period:"الشهر",signIn:"تسجيل الدخول",signUp:"إنشاء حساب",email:"البريد الإلكتروني",pass:"كلمة سر للتطبيق (6 خانات على الأقل)",forgot:"نسيت كلمة السر",out:"تسجيل الخروج",sent:"أرسلنا رابط تغيير كلمة السر إلى بريدك.",pending:"محفوظ في الهاتف، بانتظار الإنترنت للمزامنة",eBad:"البريد أو كلمة السر غير صحيحة.",eUsed:"لديك حساب بهذا البريد، اضغطي تسجيل الدخول.",eWeak:"كلمة السر قصيرة.",eNet:"تحتاجين إلى الإنترنت لتسجيل الدخول.",eOther:"تعذّر ذلك. ",bkOut:"نسخ بياناتي",bkIn:"استيراد بيانات",bkOutT:"انسخي هذا النص كله واحتفظي به.",bkInT:"الصقي هنا النص الذي نسختِه.",copy:"نسخ",copied:"تم النسخ ✅",imp:"استيراد",bkBad:"النص غير صحيح أو ناقص.",more:"عرض التفاصيل",same:"المصروف متساوٍ في الشهرين",more_:"▲ صرفت في {m} أكثر بمقدار",less:"▼ صرفت في {m} أقل بمقدار",due:"ديون لم تُسدَّد بعد",donePays:"ديون تم دفعها",uOld:"عملة قديمة",uNew:"عملة جديدة",tHome:"الرئيسية",tSpend:"المصاريف",tDebts:"الديون",tStats:"الإحصاءات",tLog:"السجل",old:"قديمة",nw:"جديدة",debts:"الديون",owe:"مبالغ يجب عليّ سدادها",owed:"مبالغ يجب أن تُسدَّد لي",addDebt:"+ إضافة",person:"اسم الشخص",reason:"سبب المبلغ",pay:"سدّدتُ",recv:"استلمتُ",payT:"سداد دين",recvT:"استلام دين",paid:"المسدَّد",left:"المتبقي",done:"تم السداد ✅",noDebt:"لا توجد ديون.",debtFlow:"الديون",change:"مقدار التعديل (بالسالب للإنقاص)",tooMuch:"المبلغ أكبر من المتبقي.",tooLow:"المبلغ أقل مما تم سداده.",needPerson:"اكتب اسم الشخص.",swap:"💱 تصريف العملة (ليرة ⇄ دولار)",gave:"المبلغ المصروف",from:"من أي عملة؟",got:"المبلغ المستلم",swapped:"تصريف",cmp:"مقارنة الأشهر",carried:"المرحّل",added:"المضاف",spent:"المصروف",cat:"الخانة",diff:"الفرق",total:"المجموع",all:"كل الوقت",top:"أكثر ما تصرف عليه",log:"السجل",date:"التاريخ",save:"حفظ",cancel:"إلغاء",syp:"ل.س",paidS:"دفعت بالليرة",paidU:"دفعت بالدولار",curS:"ليرة سورية",curU:"دولار",what:"ماذا اشتريت؟",proc:"ما الإجراء الطبي؟",whatOpt:"ماذا اشتريت؟ (اختياري)",price:"السعر",amount:"المبلغ",newBal:"الرصيد الصحيح الآن",note:"ملاحظة (اختياري)",income:"إضافة مبلغ",adjust:"تعديل رصيد",del:"حذف",sure:"تأكيد الحذف؟",edit:"تعديل",noRank:"لا توجد مصاريف بهذه العملة خلال هذه الفترة.",noLog:"لا توجد سجلات بعد. ابدأ بإضافة المبلغ الذي معك.",loading:"جارٍ تحميل بياناتك…",local:"البيانات محفوظة في هذا المتصفح فقط.",loadErr:"تعذّر تحميل البيانات. تأكد من اتصال الإنترنت ثم أعد فتح الصفحة.",saveErr:"لم يتم الحفظ. حاول مرة أخرى.",needName:"اكتب ما اشتريته.",needProv:"اختر الشبكة: MTN أو Syriatel.",needProc:"اكتب اسم الإجراء.",needAmt:"أدخل رقماً صحيحاً."},
+en:{title:"My Expenses",balSYP:"Syrian pound balance",balUSD:"Dollar balance",addMoney:"+ Add money",add:"+ Add expense",empty:"Nothing in this category for this period.",fix:"Edit balance",spend:"Where did it go?",period:"Month",signIn:"Sign in",signUp:"Create account",email:"Email",pass:"App password (6+ characters)",forgot:"Forgot password",out:"Sign out",sent:"We emailed you a reset link.",pending:"Saved on phone, waiting for internet to sync",eBad:"Wrong email or password.",eUsed:"This email has an account. Tap Sign in.",eWeak:"Password is too short.",eNet:"You need internet to sign in.",eOther:"That didn't work. ",bkOut:"Copy my data",bkIn:"Import data",bkOutT:"Copy all of this text and keep it.",bkInT:"Paste the copied text here.",copy:"Copy",copied:"Copied ✅",imp:"Import",bkBad:"The text is wrong or incomplete.",more:"Show details",same:"Same spending in both months",more_:"▲ You spent more in {m} by",less:"▼ You spent less in {m} by",due:"Unpaid debts",donePays:"Paid debts",uOld:"Old SYP",uNew:"New SYP",tHome:"Home",tSpend:"Spending",tDebts:"Debts",tStats:"Stats",tLog:"History",old:"old",nw:"new",debts:"Debts",owe:"Money I have to pay back",owed:"Money someone has to pay me",addDebt:"+ Add",person:"Person's name",reason:"Reason",pay:"I paid",recv:"I received",payT:"Debt payment",recvT:"Debt received",paid:"Paid",left:"Remaining",done:"Settled ✅",noDebt:"Nothing here.",debtFlow:"Debts",change:"Change amount (negative to reduce)",tooMuch:"More than what's left.",tooLow:"Less than what's already paid.",needPerson:"Write the person's name.",swap:"💱 Exchange (SYP ⇄ USD)",gave:"Amount exchanged",from:"From which currency?",got:"Amount received",swapped:"Exchange",cmp:"Compare months",carried:"Carried over",added:"Added",spent:"Spent",cat:"Category",diff:"Change",total:"Total",all:"All time",top:"Top spending",log:"History",date:"Date",save:"Save",cancel:"Cancel",syp:"SYP",paidS:"Paid in SYP",paidU:"Paid in USD",curS:"SYP",curU:"USD",what:"What did you buy?",proc:"Which procedure?",whatOpt:"What did you buy? (optional)",price:"Price",amount:"Amount",newBal:"Correct balance now",note:"Note (optional)",income:"Money added",adjust:"Balance edit",del:"Delete",sure:"Sure?",edit:"Edit",noRank:"No spending in this currency for this period.",noLog:"Nothing yet. Start by adding the money you have.",loading:"Loading your data…",local:"Data is saved in this browser only.",loadErr:"Couldn't load your data. Check your connection and reopen the page.",saveErr:"Not saved. Try again.",needName:"Write what you bought.",needProv:"Choose MTN or Syriatel.",needProc:"Write the procedure.",needAmt:"Enter a valid number."}};
+// name: 2 required, 1 optional, 0 none
+const C=[["grocery","🛒","البقالة","Groceries",2],["food","🍔","طعام جاهز","Takeaway food",2],["snack","☕","وجبات خفيفة ومشروبات ساخنة","Snacks & hot drinks",1],["taxi","🚕","سيارة أجرة","Taxi",0],["bus","🚌","المواصلات العامة","Public transport",0],["personal","👜","ملابس ومستلزمات عناية شخصية","Clothes & personal care",2],["care","🧴","عناية شخصية","Personal care",2],["shein","🛍️","SHEIN وماركات أخرى","SHEIN & other brands",2],["elec","🎧","إلكترونيات","Electronics",2],["meds","💊","أدوية","Medicines",2],["medical","🩺","إجراءات طبية","Medical procedures",2],["units","📱","وحدات","Mobile credit",0],["debts","💳","ديون","Debts",0],["other","📦","أشياء أخرى","Other",2]];
+const $=id=>document.getElementById(id);
+const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+let openCat=null, lang=ls.get("lang")==="en"?"en":"ar", tx=[], col=null, ready=false, state="loading", rankCur="SYP", cur="SYP", ctx=null;
+const t=k=>T[lang][k];
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const fmt=n=>"\u2066"+(n<0?"-":"")+Math.abs(n).toLocaleString("en-US",{maximumFractionDigits:2})+"\u2069";
+const money=(n,c)=>c==="USD"?"\u2066"+(n<0?"-":"")+"$"+Math.abs(n).toLocaleString("en-US",{maximumFractionDigits:2})+"\u2069":fmt(n)+" "+t("syp")+" "+t("old")+"\n"+fmt(n/100)+" "+t("syp")+" "+t("nw");
+const round=n=>Math.round(n*100)/100;
+const delta=x=>x.type==="exp"?-x.amount:x.type==="debt"?0:x.type==="pay"?(x.dir==="owe"?-x.amount:x.amount):x.amount;
+const spent=x=>x.type==="exp"||(x.type==="pay"&&x.dir==="owe");
+const catOf=x=>x.type==="pay"?"debts":x.cat;
+const total=a=>a.reduce((n,x)=>n+delta(x),0);
+const balance=c=>round(total(tx.filter(x=>x.cur===c)));
+const paysOf=(id,skip)=>tx.filter(x=>x.type==="pay"&&x.debt===id&&x.id!==skip);
+const cat=k=>C.find(c=>c[0]===k)||C.at(-1);
+const monthName=m=>new Date(m+"-15T12:00:00").toLocaleDateString(lang==="ar"?"ar-SY-u-nu-latn":"en-US",{month:"long",year:"numeric"});
+const prevMonth=m=>{let [y,n]=m.split("-").map(Number);if(!--n){n=12;y--}return y+"-"+String(n).padStart(2,"0")};
+const sum=a=>a.reduce((n,x)=>n+x.amount,0);
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+function render(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  $("lang").textContent=lang==="ar"?"English":"عربي";
+  $("status").textContent=state==="ok"?"":t(state);
+  $("cats").replaceChildren(...C.map(c=>{const b=el("button");b.append(el("span",c[1]),lang==="ar"?c[2]:c[3]);b.disabled=!ready;b.onclick=()=>{openCat=c[0];render();$("catDlg").showModal()};return b}));
+  $("addMoney").disabled=$("fix").disabled=$("swap").disabled=$("addOwe").disabled=$("addOwed").disabled=!ready;
+  const sel=$("period"),now=today().slice(0,7),prev=sel.value||now;
+  const months=[...new Set([now,...tx.map(x=>x.date.slice(0,7))])].sort().reverse();
+  sel.replaceChildren(...months.map(m=>new Option(monthName(m),m)),new Option(t("all"),"all"));
+  sel.value=months.includes(prev)||prev==="all"?prev:now;
+  const inP=x=>sel.value==="all"||x.date.startsWith(sel.value);
+  ["SYP","USD"].forEach(c=>{
+    const m=sel.value, mine=tx.filter(x=>x.cur===c), upto=mine.filter(x=>m==="all"||x.date.slice(0,7)<=m);
+    const v=round(total(upto)), b=$("b"+c);
+    b.textContent=money(v,c);b.classList.toggle("neg",v<0);
+    const here=mine.filter(inP), out=sum(here.filter(spent)), inn=sum(here.filter(x=>x.type==="inc"||x.type==="adj")), sw=sum(here.filter(x=>x.type==="swap")), db=round(total(here.filter(x=>x.type==="pay"&&x.dir==="owed")));
+    const carried=m==="all"?0:round(v-total(here));
+    $("f"+c).textContent=(m==="all"?"":t("carried")+": "+money(carried,c)+"\n")+t("added")+": "+money(inn,c)+"\n"+t("spent")+": "+money(out,c)+(sw?"\n"+t("swapped")+": "+money(sw,c):"")+(db?"\n"+t("debtFlow")+": "+money(db,c):"");
+  });
+  compare(months);
+  document.querySelector('#seg [data-c="SYP"]').textContent=t("syp");
+  document.querySelectorAll("#seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===rankCur));
+  const sums={};tx.filter(x=>spent(x)&&x.cur===rankCur&&inP(x)).forEach(x=>sums[catOf(x)]=(sums[catOf(x)]||0)+x.amount);
+  const list=Object.entries(sums).sort((a,b)=>b[1]-a[1]),all=list.reduce((s,a)=>s+a[1],0);
+  // donut chart with a percentage legend
+  const COL=["#7c4dcc","#e0803a","#2f8f83","#c94f7c","#4a78c2","#b59a2b","#6c9a3b","#9b5fb0","#b85442","#3d9ab8","#8a6d5a","#5c5f9e","#8c8c8c"];
+  const color=k=>COL[C.findIndex(c=>c[0]===cat(k)[0])%COL.length];
+  if(!list.length)$("rank").replaceChildren(el("p",t("noRank"),"mute"));else{
+    let at=0;const stops=list.map(([k,v])=>{const from=at;at+=v/all*100;return color(k)+" "+from+"% "+at+"%"});
+    const pie=el("div",null,"pie"),hole=el("div"),top=cat(list[0][0]);
+    pie.style.background="conic-gradient("+stops.join(",")+")";
+    hole.append(el("span",top[1]),el("b",Math.round(list[0][1]/all*100)+"%"),el("small",top[lang==="ar"?2:3]));pie.append(hole);
+    $("rank").replaceChildren(pie,...list.map(([k,v])=>{const c=cat(k),d=el("div",null,"item"),dot=el("i",null,"dot"),m=el("div");dot.style.background=color(k);m.append(el("span",c[1]+" "+c[lang==="ar"?2:3]),el("small",money(v,rankCur)));d.append(dot,m,el("b",Math.round(v/all*100)+"%"));return d}));
+  }
+  const rows=tx.filter(inP).sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);
+  $("log").replaceChildren(...(rows.length?rows.map(row):[el("p",t("noLog"),"mute")]));
+  ["owe","owed"].forEach(dir=>{
+    const list=tx.filter(x=>x.type==="debt"&&x.dir===dir&&(round(x.amount-sum(paysOf(x.id)))>0||inP(x)||paysOf(x.id).some(inP))).sort((a,b)=>b.at-a.at);
+    $(dir).replaceChildren(...(list.length?list.map(debtRow):[el("p",t("noDebt"),"mute")]));
+  });
+  if(openCat){
+    const c=cat(openCat),items=rows.filter(x=>spent(x)&&catOf(x)===openCat);
+    $("catT").textContent=c[1]+" "+c[lang==="ar"?2:3];
+    const totals=["SYP","USD"].map(k=>[k,items.filter(x=>x.cur===k).reduce((n,x)=>n+x.amount,0)]).filter(a=>a[1]).map(([k,v])=>money(v,k)).join("\n+ ");
+    $("catSum").textContent=(sel.value==="all"?t("all"):monthName(sel.value))+(totals?" · "+totals:"");
+    $("catAdd").disabled=!ready;
+    const isDebt=openCat==="debts";$("catAdd").hidden=isDebt;
+    const due=isDebt?tx.filter(x=>x.type==="debt"&&x.dir==="owe"&&round(x.amount-sum(paysOf(x.id)))>0):[];
+    $("catDue").replaceChildren(...(isDebt?[el("h3",t("due")),...(due.length?due.map(debtRow):[el("p",t("noDebt"),"mute")]),el("h3",t("donePays"))]:[]));
+    $("catList").replaceChildren(...(items.length?items.map(row):[el("p",t("empty"),"mute")]));
+  }
+}
+function compare(months){
+  const exp=tx.filter(x=>spent(x)&&x.cur===rankCur), of=m=>exp.filter(x=>x.date.startsWith(m));
+  const totals=months.map(m=>[m,sum(of(m))]), max=Math.max(1,...totals.map(a=>a[1]));
+  $("months").replaceChildren(...totals.map(([m,v])=>{const d=el("div"),r=el("div",null,"row"),bar=el("div",null,"bar"),i=el("i");r.append(el("span",monthName(m)),el("span",money(v,rankCur)));i.style.width=v/max*100+"%";bar.append(i);d.append(r,bar);return d}));
+  const pick=(id,def)=>{const e=$(id),p=e.value,list=[...new Set([...months,def])].sort().reverse();e.replaceChildren(...list.map(m=>new Option(monthName(m),m)));e.value=list.includes(p)?p:def;return e.value};
+  const now=today().slice(0,7), A=pick("mA",now), B=pick("mB",prevMonth(now));
+  const table=el("table"), line=(cells,tag)=>{const tr=el("tr");tr.append(...cells.map(c=>el(tag||"td",c)));table.append(tr)};
+  const diff=(a,b)=>a===b?"=":(a>b?"▲ ":"▼ ")+money(Math.abs(a-b),rankCur);
+  line([t("cat"),monthName(A),monthName(B),t("diff")],"th");
+  C.forEach(c=>{const a=sum(of(A).filter(x=>catOf(x)===c[0])),b=sum(of(B).filter(x=>catOf(x)===c[0]));if(a||b)line([c[1]+" "+c[lang==="ar"?2:3],money(a,rankCur),money(b,rankCur),diff(a,b)])});
+  line([t("total"),money(sum(of(A)),rankCur),money(sum(of(B)),rankCur),diff(sum(of(A)),sum(of(B)))],"th");
+  $("table").replaceChildren(table);
+  const ta=sum(of(A)),tb=sum(of(B));
+  $("brief").replaceChildren(...[[A,ta],[B,tb]].map(([m,v])=>{const d=el("div",null,"bal");d.append(el("small",monthName(m)),el("span",money(v,rankCur),"amount"));return d}));
+  $("verdict").textContent=!ta&&!tb?"":ta===tb?t("same"):t(ta>tb?"more_":"less").replace("{m}",monthName(A))+"\n"+money(Math.abs(ta-tb),rankCur);
+}
+function actions(d,x,extra){
+  const ed=el("button",t("edit")),del=el("button",t("del"));
+  ed.onclick=()=>open(x,true);
+  del.onclick=async()=>{if(!del.dataset.arm){del.dataset.arm=1;del.textContent=t("sure");return}try{await remove(x.id)}catch{alertLine()}};
+  d.append(...(extra?[extra]:[]),ed,del);return d;
+}
+function row(x){
+  const c=cat(x.cat),d=el("div",null,"item"),m=el("div"),who=x.type==="pay"?(tx.find(y=>y.id===x.debt)?.name||""):x.name;
+  const label=x.type==="exp"?c[1]+" "+(x.name||(lang==="ar"?c[2]:c[3])):x.type==="swap"?"💱 "+t("swapped"):x.type==="debt"?"📌 "+t(x.dir)+": "+who:x.type==="pay"?"🤝 "+t(x.dir==="owe"?"payT":"recvT")+": "+who:"💰 "+(x.name||t(x.type==="inc"?"income":"adjust"));
+  m.append(el("span",label),el("small",money(x.type==="debt"?x.amount:delta(x),x.cur)+"\n"+x.date));
+  d.append(m);return actions(d,x);
+}
+function debtRow(x){
+  const d=el("div",null,"item"),m=el("div"),paid=sum(paysOf(x.id)),left=round(x.amount-paid);
+  m.append(el("span","👤 "+x.name),el("small",(x.reason?x.reason+"\n":"")+money(x.amount,x.cur)+(paid&&left>0?"\n"+t("paid")+": "+money(paid,x.cur)+"\n"+t("left")+": "+money(left,x.cur):"")+(left>0?"":"\n"+t("done"))+"\n"+x.date));
+  d.append(m);let btn=null;
+  if(left>0){btn=el("button",t(x.dir==="owe"?"pay":"recv"),"primary");btn.onclick=()=>open({type:"pay",debt:x.id,dir:x.dir,cur:x.cur,amount:left})}
+  return actions(d,x,btn);
+}
+function alertLine(){$("status").textContent=t("saveErr")}
+// entries are stored in old lira; the form accepts either unit
+let unit=ls.get("unit")==="new"?"new":"old", pre={}, dirty={};
+const factor=()=>unit==="new"?100:1;
+const sypField=()=>cur==="SYP"?"amt":ctx.type==="swap"?"to":null;
+function fill(){
+  if(ctx.type==="adj"&&!ctx.editing)pre.amt=balance(cur);
+  ["amt","to"].forEach(id=>{if(!dirty[id])$(id).value=pre[id]==null?"":sypField()===id?pre[id]/factor():pre[id]});
+}
+function hints(){
+  const h=(id,el)=>{const n=num($(el).value),other=unit==="new"?"old":"nw";$(id).textContent=sypField()===el&&isFinite(n)?"= "+fmt(unit==="new"?n*100:n/100)+" "+t("syp")+" "+t(other):""};
+  h("h1","amt");h("h2","to");
+}
+function labels(){
+  const u=" ("+t("syp")+" "+t(unit==="new"?"nw":"old")+")";
+  $("toT").textContent=t("got")+(sypField()==="to"?u:" ($)");
+  $("amtT").textContent=t(ctx.type==="swap"?"gave":ctx.type==="exp"?"price":ctx.type==="adj"?(ctx.editing?"change":"newBal"):"amount")+(cur==="SYP"?u:"");
+  $("unit").hidden=!sypField();
+  document.querySelectorAll("#unit button").forEach(b=>{b.textContent=t(b.dataset.u==="new"?"uNew":"uOld");b.setAttribute("aria-pressed",b.dataset.u===unit)});
+}
+function setCur(c){
+  cur=c;
+  document.querySelectorAll("#cur button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===c));
+  fill();labels();hints();
+}
+function setUnit(u){unit=u;ls.set("unit",u);fill();labels();hints()}
+let prov="";
+function setProv(v){prov=v;document.querySelectorAll("#prov button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===v))}
+function open(item,editing){
+  if(editing&&item.type==="swap"){
+    const both=tx.filter(x=>x.pair===item.pair),from=both.find(x=>x.amount<0),to=both.find(x=>x.amount>0);
+    item={...from,amount:-from.amount,got:to.amount};
+  }
+  ctx={...item,editing:!!editing};const ty=item.type,need=ty==="exp"?cat(item.cat)[4]:1;
+  $("dTitle").textContent=ty==="swap"?t("swap"):ty==="exp"?cat(item.cat)[1]+" "+cat(item.cat)[lang==="ar"?2:3]:ty==="debt"?t(item.dir):ty==="pay"?t(item.dir==="owe"?"payT":"recvT"):t(ty==="inc"?"addMoney":"fix");
+  $("nameL").hidden=need===0||ty==="inc"||ty==="adj"||ty==="swap"||ty==="pay";
+  $("nameT").textContent=t(ty==="debt"?"person":item.cat==="medical"?"proc":ty==="inc"?"note":need===2?"what":"whatOpt");
+  $("toL").hidden=$("curT").hidden=ty!=="swap";$("curT").textContent=t("from");
+  $("reasonL").hidden=ty!=="debt";
+  $("name").value=item.name||"";$("reason").value=item.reason||"";
+  pre={amt:item.amount,to:item.got};dirty={};$("date").value=item.date||today();$("err").textContent="";
+  const locked=ty==="pay"||(ty==="debt"&&editing&&paysOf(item.id).length>0);
+  document.querySelectorAll("#cur button").forEach(b=>{b.disabled=locked;b.textContent=t(ty==="exp"?(b.dataset.c==="SYP"?"paidS":"paidU"):(b.dataset.c==="SYP"?"curS":"curU"))});
+  const units=item.cat==="units";
+  $("prov").hidden=!units;$("cur").hidden=units;setProv(units?item.name||"":"");
+  setCur(units?"SYP":item.cur||"SYP");$("save").disabled=false;$("dlg").showModal();
+}
+const num=s=>{s=s.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/٫/g,".").replace(/[,٬\s]/g,"");return /^-?\d*\.?\d+$/.test(s)?Number(s):NaN};
+// one document per month keeps the history far below the store's limits
+const monthItems=m=>tx.filter(x=>x.date.startsWith(m));
+async function writeMonth(m,items){if(col)await col.doc(m).set({items});else{tx=[...tx.filter(x=>!x.date.startsWith(m)),...items];ls.set("tx",JSON.stringify(tx));render()}}
+// removes and adds entries, rewriting every month that is touched
+async function commit(drop,adds){
+  const months=[...new Set([...adds,...drop].map(x=>x.date.slice(0,7)))],ids=new Set([...drop,...adds].map(x=>x.id));
+  const next=months.map(m=>[m,[...monthItems(m).filter(x=>!ids.has(x.id)),...adds.filter(x=>x.date.startsWith(m))]]);
+  for(const [m,items] of next)await writeMonth(m,items);
+}
+async function remove(id){const old=tx.find(x=>x.id===id);if(old)await commit(tx.filter(x=>x.id===id||(old.pair&&x.pair===old.pair)||(old.type==="debt"&&x.debt===id)),[])}
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+$("form").onsubmit=async e=>{
+  e.preventDefault();const ty=ctx.type,name=ctx.cat==="units"?prov:$("nameL").hidden?"":$("name").value.trim(),err=k=>$("err").textContent=t(k);const syp=id=>sypField()===id?factor():1;let amount=round(num($("amt").value)*syp("amt"));
+  if(ty==="exp"&&cat(ctx.cat)[4]===2&&!name)return err(ctx.cat==="medical"?"needProc":"needName");
+  if(ctx.cat==="units"&&!name)return err("needProv");
+  if(ty==="debt"&&!name)return err("needPerson");
+  if(!isFinite(amount)||(ty!=="adj"&&amount<=0))return err("needAmt");
+  if(ty==="adj"&&!ctx.editing)amount=round(amount-balance(cur));
+  if(ty==="adj"&&!amount)return $("dlg").close();
+  if(ty==="debt"&&ctx.editing&&amount<sum(paysOf(ctx.id)))return err("tooLow");
+  if(ty==="pay"){const debt=tx.find(x=>x.id===ctx.debt);if(amount>round(debt.amount-sum(paysOf(debt.id,ctx.editing?ctx.id:null))))return err("tooMuch")}
+  const date=$("date").value||today(),at=ctx.editing?ctx.at:Date.now();
+  let drop=ctx.editing?tx.filter(x=>x.id===ctx.id):[],adds;
+  if(ty==="swap"){
+    const got=round(num($("to").value)*syp("to"));if(!(got>0))return err("needAmt");
+    const pair=ctx.pair||"s"+newId(),base={type:"swap",name:"",cat:"",date,at,pair};
+    if(ctx.editing)drop=tx.filter(x=>x.pair===pair);
+    adds=[{id:pair+"a",...base,cur,amount:-amount},{id:pair+"b",...base,cur:cur==="SYP"?"USD":"SYP",amount:got}];
+  }else{
+    const data={id:ctx.editing?ctx.id:newId(),type:ty,cur,amount,name,cat:ctx.cat||"",date,at};
+    if(ty==="debt")Object.assign(data,{dir:ctx.dir,reason:$("reason").value.trim()});
+    if(ty==="pay")Object.assign(data,{dir:ctx.dir,debt:ctx.debt});
+    adds=[data];
+  }
+  $("save").disabled=true;
+  try{await commit(drop,adds);$("dlg").close()}catch{err("saveErr");$("save").disabled=false}
+};
+function backup(out){
+  if(!ready)return;
+  $("bkT").textContent=t(out?"bkOutT":"bkInT");$("bkGo").textContent=t(out?"copy":"imp");$("bkErr").textContent="";
+  $("bkText").value=out?JSON.stringify({masarifi:1,tx}):"";$("bkDlg").showModal();
+  $("bkGo").onclick=async()=>{
+    if(out){$("bkText").select();try{await navigator.clipboard.writeText($("bkText").value)}catch{document.execCommand("copy")}$("bkGo").textContent=t("copied");return}
+    let list;try{list=JSON.parse($("bkText").value.trim()).tx;if(!list.every(x=>x.id&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&typeof x.amount==="number"&&x.type&&x.cur))throw 0}catch{return $("bkErr").textContent=t("bkBad")}
+    try{await commit([],list);$("bkDlg").close()}catch{$("bkErr").textContent=t("saveErr")}
+  };
+}
+$("bkOut").onclick=()=>backup(true);$("bkIn").onclick=()=>backup(false);
+$("catClose").onclick=()=>$("catDlg").close();
+$("catDlg").onclose=()=>openCat=null;
+$("catAdd").onclick=()=>open({type:"exp",cat:openCat});
+$("cancel").onclick=()=>$("dlg").close();
+$("addMoney").onclick=()=>open({type:"inc"});
+$("swap").onclick=()=>open({type:"swap",cur:"USD"});
+$("fix").onclick=()=>open({type:"adj"});
+$("addOwe").onclick=()=>open({type:"debt",dir:"owe"});
+$("addOwed").onclick=()=>open({type:"debt",dir:"owed"});
+["amt","to"].forEach(id=>$(id).oninput=()=>{dirty[id]=true;hints()});
+document.querySelectorAll("#unit button").forEach(b=>b.onclick=()=>setUnit(b.dataset.u));
+document.querySelectorAll("#prov button").forEach(b=>b.onclick=()=>setProv(b.dataset.p));
+document.querySelectorAll("#cur button").forEach(b=>b.onclick=()=>setCur(b.dataset.c));
+document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{rankCur=b.dataset.c;render()});
+$("period").onchange=$("mA").onchange=$("mB").onchange=render;
+function show(tab){
+  document.querySelectorAll("main section").forEach(e=>e.hidden=e.dataset.tab!==tab);
+  document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===tab?"page":"false"));
+  scrollTo(0,0);
+}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>show(b.dataset.go));
+show("home");
+$("lang").onclick=()=>{lang=lang==="ar"?"en":"ar";ls.set("lang",lang);render()};
+render();
+</script>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,onSnapshot}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyBudB5lcnTcGkRRChz7UjnxHzLWLLgo97g",authDomain:"masarifi-b4e14.firebaseapp.com",projectId:"masarifi-b4e14",storageBucket:"masarifi-b4e14.firebasestorage.app",messagingSenderId:"666354238665",appId:"1:666354238665:web:cc47f716af28a7e78d3918"}),auth=getAuth(app);
+// offline cache: writes are stored on the phone and uploaded when online
+const store=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()}),ignoreUndefinedProperties:true});
+const fail=e=>{const c=e.code||"";$("gErr").textContent=/invalid-credential|wrong-password|user-not-found|invalid-email|missing/.test(c)?t("eBad"):/email-already/.test(c)?t("eUsed"):/weak-password/.test(c)?t("eWeak"):/network/.test(c)?t("eNet"):t("eOther")+c};
+const creds=()=>[auth,$("em").value.trim(),$("pw").value];
+$("login").onsubmit=e=>{e.preventDefault();$("gErr").textContent="";signInWithEmailAndPassword(...creds()).catch(fail)};
+$("signUp").onclick=()=>{$("gErr").textContent="";createUserWithEmailAndPassword(...creds()).catch(fail)};
+$("forgot").onclick=()=>sendPasswordResetEmail(auth,$("em").value.trim()).then(()=>$("gErr").textContent=t("sent"),fail);
+$("signOut").onclick=()=>signOut(auth);
+let stop=null;
+onAuthStateChanged(auth,user=>{
+  if(stop)stop();stop=null;tx=[];ready=false;col=null;
+  $("gate").hidden=!!user;
+  if(!user){state="loading";render();return}
+  $("pw").value="";
+  const months=collection(store,"users",user.uid,"months"),key="synced-"+user.uid;
+  // don't wait for the server: offline writes only resolve once uploaded
+  col={doc:m=>({set:async d=>{setDoc(doc(months,m),d).catch(()=>alertLine())}})};
+  state="loading";render();
+  stop=onSnapshot(months,{includeMetadataChanges:true},s=>{
+    tx=s.docs.flatMap(d=>d.data().items||[]);
+    if(!s.metadata.fromCache)ls.set(key,"1");
+    if(s.docs.length||!s.metadata.fromCache||ls.get(key)){ready=true;state=s.metadata.hasPendingWrites?"pending":"ok"}
+    render();
+  },()=>{state="loadErr";render()});
+});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
