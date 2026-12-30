@@ -40,7 +40,9 @@ table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:ta
 .item div{flex:1;min-width:0;overflow-wrap:anywhere}.item small{display:block;white-space:pre-line;color:var(--mute)}
 .item button{padding:4px 10px;font-size:13px}
 .mute{color:var(--mute)}
-nav{position:fixed;inset:auto 0 0 0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+.wide{width:100%;margin-top:12px}
+details details{margin-inline-start:14px}
+nav{position:fixed;inset:auto 0 0 0;display:grid;grid-template-columns:repeat(6,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
 nav button{border:0;background:none;padding:6px 0;font-size:11px;color:var(--mute);display:flex;flex-direction:column;align-items:center}
 nav i{font-style:normal;font-size:20px}
 nav button[aria-current="page"]{background:#e9ddfa;color:var(--ink);font-weight:700}
@@ -71,8 +73,9 @@ body{margin:0;padding-top:env(safe-area-inset-top,0px);min-height:100vh}
 <main>
 <header><h1 data-t="title"></h1><button id="lang"></button></header>
 <p id="status" class="mute" style="margin:0"></p>
-<label><span data-t="period"></span><select id="period"></select></label>
+<label id="periodL"><span data-t="period"></span><select id="period"></select></label>
 <section data-tab="home">
+  <h2 id="hello" style="font-size:19px"></h2>
   <div style="display:flex;flex-direction:column;gap:10px">
     <div class="bal"><small data-t="balSYP"></small><b id="bSYP">0</b><small class="flow" id="fSYP"></small></div>
     <div class="bal"><small data-t="balUSD"></small><b id="bUSD">0</b><small class="flow" id="fUSD"></small></div>
@@ -99,11 +102,26 @@ body{margin:0;padding-top:env(safe-area-inset-top,0px);min-height:100vh}
   <h3 data-t="owed"></h3><button id="addOwed" data-t="addDebt"></button><div id="owed"></div>
 </section>
 <section data-tab="log"><h2 data-t="log"></h2><div id="log"></div>
-  <button id="signOut" data-t="out" style="width:100%;margin-top:10px;order:9"></button>
   <div class="two" style="margin-top:14px"><button id="bkOut" data-t="bkOut"></button><button id="bkIn" data-t="bkIn"></button></div></section>
+<section data-tab="me">
+  <h2 data-t="tMe"></h2>
+  <p class="mute" id="meMail" dir="ltr" style="text-align:start"></p>
+  <form id="nameForm"><label><span data-t="name"></span><input id="meName" maxlength="40"></label><button class="primary" data-t="saveName"></button><p class="mute" id="nameMsg" role="status"></p></form>
+  <form id="passForm" novalidate><h2 data-t="chPass"></h2>
+    <label><span data-t="oldPass"></span><input id="p0" type="password" autocomplete="current-password" dir="ltr"></label>
+    <label><span data-t="newPass"></span><input id="p1" type="password" autocomplete="new-password" dir="ltr"></label>
+    <button data-t="chPass"></button><p class="mute" id="passMsg" role="status"></p></form>
+  <h2 data-t="wipe"></h2>
+  <p class="mute" data-t="wipeNote"></p>
+  <select id="wipeM"></select>
+  <button type="button" id="wipe" style="width:100%;margin:10px 0;color:var(--bad)" data-t="wipeBtn"></button>
+  <p class="mute" id="wipeMsg" role="status"></p>
+  <button type="button" id="signOut" style="width:100%" data-t="out"></button>
+</section>
 </main>
-<div id="gate"><form id="login" novalidate>
+<div id="gate" hidden><form id="login" novalidate>
   <h1 data-t="title"></h1>
+  <label><span data-t="nameUp"></span><input id="nm" autocomplete="name" maxlength="40"></label>
   <label><span data-t="email"></span><input id="em" type="email" autocomplete="username" dir="ltr"></label>
   <label><span data-t="pass"></span><input id="pw" type="password" autocomplete="current-password" dir="ltr"></label>
   <p class="err" id="gErr" role="alert"></p>
@@ -111,7 +129,7 @@ body{margin:0;padding-top:env(safe-area-inset-top,0px);min-height:100vh}
   <button type="button" id="signUp" data-t="signUp"></button>
   <button type="button" id="forgot" data-t="forgot"></button>
 </form></div>
-<nav id="nav"><button data-go="home"><i>🏠</i><span data-t="tHome"></span></button><button data-go="spend"><i>🛒</i><span data-t="tSpend"></span></button><button data-go="debts"><i>🤝</i><span data-t="tDebts"></span></button><button data-go="stats"><i>📊</i><span data-t="tStats"></span></button><button data-go="log"><i>🧾</i><span data-t="tLog"></span></button></nav>
+<nav id="nav"><button data-go="home"><i>🏠</i><span data-t="tHome"></span></button><button data-go="spend"><i>🛒</i><span data-t="tSpend"></span></button><button data-go="debts"><i>🤝</i><span data-t="tDebts"></span></button><button data-go="stats"><i>📊</i><span data-t="tStats"></span></button><button data-go="log"><i>🧾</i><span data-t="tLog"></span></button><button data-go="me"><i>👤</i><span data-t="tMe"></span></button></nav>
 <dialog id="catDlg">
   <div class="row"><h2 id="catT" style="margin:0"></h2><button type="button" id="catClose">✕</button></div>
   <p id="catSum" class="mute"></p>
@@ -141,13 +159,13 @@ body{margin:0;padding-top:env(safe-area-inset-top,0px);min-height:100vh}
 </form></dialog>
 <script>
 const T={
-ar:{title:"مصاريفي",balSYP:"رصيد الليرة السورية",balUSD:"رصيد الدولار",addMoney:"+ إضافة مبلغ",add:"+ إضافة مصروف",empty:"لا توجد مشتريات في هذه الخانة خلال هذه الفترة.",fix:"تعديل الرصيد",spend:"أين صرفت؟",period:"الشهر",signIn:"تسجيل الدخول",signUp:"إنشاء حساب",email:"البريد الإلكتروني",pass:"كلمة سر للتطبيق (6 خانات على الأقل)",forgot:"نسيت كلمة السر",out:"تسجيل الخروج",sent:"أرسلنا رابط تغيير كلمة السر إلى بريدك.",pending:"محفوظ في الهاتف، بانتظار الإنترنت للمزامنة",eBad:"البريد أو كلمة السر غير صحيحة.",eUsed:"لديك حساب بهذا البريد، اضغطي تسجيل الدخول.",eWeak:"كلمة السر قصيرة.",eNet:"تحتاجين إلى الإنترنت لتسجيل الدخول.",eOther:"تعذّر ذلك. ",bkOut:"نسخ بياناتي",bkIn:"استيراد بيانات",bkOutT:"انسخي هذا النص كله واحتفظي به.",bkInT:"الصقي هنا النص الذي نسختِه.",copy:"نسخ",copied:"تم النسخ ✅",imp:"استيراد",bkBad:"النص غير صحيح أو ناقص.",more:"عرض التفاصيل",same:"المصروف متساوٍ في الشهرين",more_:"▲ صرفت في {m} أكثر بمقدار",less:"▼ صرفت في {m} أقل بمقدار",due:"ديون لم تُسدَّد بعد",donePays:"ديون تم دفعها",uOld:"عملة قديمة",uNew:"عملة جديدة",tHome:"الرئيسية",tSpend:"المصاريف",tDebts:"الديون",tStats:"الإحصاءات",tLog:"السجل",old:"قديمة",nw:"جديدة",debts:"الديون",owe:"مبالغ يجب عليّ سدادها",owed:"مبالغ يجب أن تُسدَّد لي",addDebt:"+ إضافة",person:"اسم الشخص",reason:"سبب المبلغ",pay:"سدّدتُ",recv:"استلمتُ",payT:"سداد دين",recvT:"استلام دين",paid:"المسدَّد",left:"المتبقي",done:"تم السداد ✅",noDebt:"لا توجد ديون.",debtFlow:"الديون",change:"مقدار التعديل (بالسالب للإنقاص)",tooMuch:"المبلغ أكبر من المتبقي.",tooLow:"المبلغ أقل مما تم سداده.",needPerson:"اكتب اسم الشخص.",swap:"💱 تصريف العملة (ليرة ⇄ دولار)",gave:"المبلغ المصروف",from:"من أي عملة؟",got:"المبلغ المستلم",swapped:"تصريف",cmp:"مقارنة الأشهر",carried:"المرحّل",added:"المضاف",spent:"المصروف",cat:"الخانة",diff:"الفرق",total:"المجموع",all:"كل الوقت",top:"أكثر ما تصرف عليه",log:"السجل",date:"التاريخ",save:"حفظ",cancel:"إلغاء",syp:"ل.س",paidS:"دفعت بالليرة",paidU:"دفعت بالدولار",curS:"ليرة سورية",curU:"دولار",what:"ماذا اشتريت؟",proc:"ما الإجراء الطبي؟",whatOpt:"ماذا اشتريت؟ (اختياري)",price:"السعر",amount:"المبلغ",newBal:"الرصيد الصحيح الآن",note:"ملاحظة (اختياري)",income:"إضافة مبلغ",adjust:"تعديل رصيد",del:"حذف",sure:"تأكيد الحذف؟",edit:"تعديل",noRank:"لا توجد مصاريف بهذه العملة خلال هذه الفترة.",noLog:"لا توجد سجلات بعد. ابدأ بإضافة المبلغ الذي معك.",loading:"جارٍ تحميل بياناتك…",local:"البيانات محفوظة في هذا المتصفح فقط.",loadErr:"تعذّر تحميل البيانات. تأكد من اتصال الإنترنت ثم أعد فتح الصفحة.",saveErr:"لم يتم الحفظ. حاول مرة أخرى.",needName:"اكتب ما اشتريته.",needProv:"اختر الشبكة: MTN أو Syriatel.",needProc:"اكتب اسم الإجراء.",needAmt:"أدخل رقماً صحيحاً."},
-en:{title:"My Expenses",balSYP:"Syrian pound balance",balUSD:"Dollar balance",addMoney:"+ Add money",add:"+ Add expense",empty:"Nothing in this category for this period.",fix:"Edit balance",spend:"Where did it go?",period:"Month",signIn:"Sign in",signUp:"Create account",email:"Email",pass:"App password (6+ characters)",forgot:"Forgot password",out:"Sign out",sent:"We emailed you a reset link.",pending:"Saved on phone, waiting for internet to sync",eBad:"Wrong email or password.",eUsed:"This email has an account. Tap Sign in.",eWeak:"Password is too short.",eNet:"You need internet to sign in.",eOther:"That didn't work. ",bkOut:"Copy my data",bkIn:"Import data",bkOutT:"Copy all of this text and keep it.",bkInT:"Paste the copied text here.",copy:"Copy",copied:"Copied ✅",imp:"Import",bkBad:"The text is wrong or incomplete.",more:"Show details",same:"Same spending in both months",more_:"▲ You spent more in {m} by",less:"▼ You spent less in {m} by",due:"Unpaid debts",donePays:"Paid debts",uOld:"Old SYP",uNew:"New SYP",tHome:"Home",tSpend:"Spending",tDebts:"Debts",tStats:"Stats",tLog:"History",old:"old",nw:"new",debts:"Debts",owe:"Money I have to pay back",owed:"Money someone has to pay me",addDebt:"+ Add",person:"Person's name",reason:"Reason",pay:"I paid",recv:"I received",payT:"Debt payment",recvT:"Debt received",paid:"Paid",left:"Remaining",done:"Settled ✅",noDebt:"Nothing here.",debtFlow:"Debts",change:"Change amount (negative to reduce)",tooMuch:"More than what's left.",tooLow:"Less than what's already paid.",needPerson:"Write the person's name.",swap:"💱 Exchange (SYP ⇄ USD)",gave:"Amount exchanged",from:"From which currency?",got:"Amount received",swapped:"Exchange",cmp:"Compare months",carried:"Carried over",added:"Added",spent:"Spent",cat:"Category",diff:"Change",total:"Total",all:"All time",top:"Top spending",log:"History",date:"Date",save:"Save",cancel:"Cancel",syp:"SYP",paidS:"Paid in SYP",paidU:"Paid in USD",curS:"SYP",curU:"USD",what:"What did you buy?",proc:"Which procedure?",whatOpt:"What did you buy? (optional)",price:"Price",amount:"Amount",newBal:"Correct balance now",note:"Note (optional)",income:"Money added",adjust:"Balance edit",del:"Delete",sure:"Sure?",edit:"Edit",noRank:"No spending in this currency for this period.",noLog:"Nothing yet. Start by adding the money you have.",loading:"Loading your data…",local:"Data is saved in this browser only.",loadErr:"Couldn't load your data. Check your connection and reopen the page.",saveErr:"Not saved. Try again.",needName:"Write what you bought.",needProv:"Choose MTN or Syriatel.",needProc:"Write the procedure.",needAmt:"Enter a valid number."}};
+ar:{title:"مصاريفي",balSYP:"رصيد الليرة السورية",balUSD:"رصيد الدولار",addMoney:"+ إضافة مبلغ",add:"+ إضافة مصروف",empty:"لا توجد مشتريات في هذه الخانة خلال هذه الفترة.",fix:"✏️ الرصيد",spend:"أين صرفت؟",period:"الشهر",recent:"آخر العمليات",moreBtn:"عرض المزيد",lessBtn:"عرض أقل",gBuy:"🛒 المشتريات",gMoney:"💰 إضافة الأموال وتعديل الرصيد",gSwap:"💱 تحويل العملة",gDebt:"🤝 الديون",tMe:"حسابي",hello:"مرحباً",name:"الاسم",nameUp:"الاسم (عند إنشاء حساب)",saveName:"حفظ الاسم",chPass:"تغيير كلمة السر",oldPass:"كلمة السر الحالية",newPass:"كلمة السر الجديدة",saved:"تم الحفظ ✅",passOk:"تم تغيير كلمة السر ✅",wipe:"مسح بيانات شهر",wipeBtn:"مسح بيانات هذا الشهر",wipeNote:"يُمسح كل ما سُجّل في الشهر المختار، فيتغير الرصيد تبعاً لذلك. الديون غير المسددة تبقى.",wipeSure:"تأكيد المسح؟ لا يمكن التراجع",wiped:"تم المسح ✅",noData:"لا توجد بيانات.",signIn:"تسجيل الدخول",signUp:"إنشاء حساب",email:"البريد الإلكتروني",pass:"كلمة سر للتطبيق (6 خانات على الأقل)",forgot:"نسيت كلمة السر",out:"تسجيل الخروج",sent:"أرسلنا رابط تغيير كلمة السر إلى بريدك.",pending:"محفوظ في الهاتف، بانتظار الإنترنت للمزامنة",eBad:"البريد أو كلمة السر غير صحيحة.",eUsed:"يوجد حساب بهذا البريد، يمكن تسجيل الدخول به.",eWeak:"كلمة السر قصيرة.",eNet:"تسجيل الدخول يحتاج إلى الإنترنت.",eOther:"تعذّر ذلك. ",bkOut:"نسخ بياناتي",bkIn:"استيراد بيانات",bkOutT:"يُرجى نسخ هذا النص كاملاً والاحتفاظ به.",bkInT:"يُلصق النص المنسوخ هنا.",copy:"نسخ",copied:"تم النسخ ✅",imp:"استيراد",bkBad:"النص غير صحيح أو ناقص.",more:"عرض التفاصيل",same:"المصروف متساوٍ في الشهرين",more_:"▲ صرفت في {m} أكثر بمقدار",less:"▼ صرفت في {m} أقل بمقدار",due:"ديون لم تُسدَّد بعد",donePays:"ديون تم دفعها",uOld:"عملة قديمة",uNew:"عملة جديدة",tHome:"الرئيسية",tSpend:"المصاريف",tDebts:"الديون",tStats:"الإحصاءات",tLog:"السجل",old:"قديمة",nw:"جديدة",debts:"الديون",owe:"مبالغ يجب عليّ سدادها",owed:"مبالغ يجب أن تُسدَّد لي",addDebt:"+ إضافة",person:"اسم الشخص",reason:"سبب المبلغ",pay:"سدّدتُ",recv:"استلمتُ",payT:"سداد دين",recvT:"استلام دين",paid:"المسدَّد",left:"المتبقي",done:"تم السداد ✅",noDebt:"لا توجد ديون.",debtFlow:"الديون",change:"مقدار التعديل (بالسالب للإنقاص)",tooMuch:"المبلغ أكبر من المتبقي.",tooLow:"المبلغ أقل مما تم سداده.",needPerson:"يرجى كتابة اسم الشخص.",swap:"💱 تصريف العملة (ليرة ⇄ دولار)",gave:"المبلغ المصروف",from:"من أي عملة؟",got:"المبلغ المستلم",swapped:"تصريف",cmp:"مقارنة الأشهر",carried:"المرحّل",added:"المضاف",spent:"المصروف",cat:"الخانة",diff:"الفرق",total:"المجموع",all:"كل الوقت",top:"أكثر ما تصرف عليه",log:"السجل",date:"التاريخ",save:"حفظ",cancel:"إلغاء",syp:"ل.س",paidS:"دفعت بالليرة",paidU:"دفعت بالدولار",curS:"ليرة سورية",curU:"دولار",what:"ماذا اشتريت؟",proc:"ما الإجراء الطبي؟",whatOpt:"ماذا اشتريت؟ (اختياري)",price:"السعر",amount:"المبلغ",newBal:"الرصيد الصحيح الآن",note:"ملاحظة (اختياري)",income:"إضافة مبلغ",adjust:"تعديل رصيد",del:"حذف",sure:"تأكيد الحذف؟",edit:"تعديل",noRank:"لا توجد مصاريف بهذه العملة خلال هذه الفترة.",noLog:"لا توجد سجلات بعد. البداية بإضافة المبلغ المتوفر.",loading:"جارٍ تحميل بياناتك…",local:"البيانات محفوظة في هذا المتصفح فقط.",loadErr:"تعذّر تحميل البيانات. يرجى التحقق من اتصال الإنترنت ثم إعادة فتح الصفحة.",saveErr:"لم يتم الحفظ. يرجى إعادة المحاولة.",needName:"يرجى كتابة اسم الغرض.",needProv:"يرجى اختيار الشبكة: MTN أو Syriatel.",needProc:"يرجى كتابة اسم الإجراء.",needAmt:"يرجى إدخال رقم صحيح."},
+en:{title:"My Expenses",balSYP:"Syrian pound balance",balUSD:"Dollar balance",addMoney:"+ Add money",add:"+ Add expense",empty:"Nothing in this category for this period.",fix:"✏️ Balance",spend:"Where did it go?",period:"Month",recent:"Latest",moreBtn:"Show more",lessBtn:"Show less",gBuy:"🛒 Purchases",gMoney:"💰 Money added and balance edits",gSwap:"💱 Currency exchange",gDebt:"🤝 Debts",tMe:"Account",hello:"Hello",name:"Name",nameUp:"Name (for new accounts)",saveName:"Save name",chPass:"Change password",oldPass:"Current password",newPass:"New password",saved:"Saved ✅",passOk:"Password changed ✅",wipe:"Delete a month",wipeBtn:"Delete this month’s data",wipeNote:"Removes everything recorded in that month, so balances change. Unpaid debts are kept.",wipeSure:"Sure? This cannot be undone",wiped:"Deleted ✅",noData:"No data.",signIn:"Sign in",signUp:"Create account",email:"Email",pass:"App password (6+ characters)",forgot:"Forgot password",out:"Sign out",sent:"We emailed you a reset link.",pending:"Saved on phone, waiting for internet to sync",eBad:"Wrong email or password.",eUsed:"This email has an account. Tap Sign in.",eWeak:"Password is too short.",eNet:"You need internet to sign in.",eOther:"That didn't work. ",bkOut:"Copy my data",bkIn:"Import data",bkOutT:"Copy all of this text and keep it.",bkInT:"Paste the copied text here.",copy:"Copy",copied:"Copied ✅",imp:"Import",bkBad:"The text is wrong or incomplete.",more:"Show details",same:"Same spending in both months",more_:"▲ You spent more in {m} by",less:"▼ You spent less in {m} by",due:"Unpaid debts",donePays:"Paid debts",uOld:"Old SYP",uNew:"New SYP",tHome:"Home",tSpend:"Spending",tDebts:"Debts",tStats:"Stats",tLog:"History",old:"old",nw:"new",debts:"Debts",owe:"Money I have to pay back",owed:"Money someone has to pay me",addDebt:"+ Add",person:"Person's name",reason:"Reason",pay:"I paid",recv:"I received",payT:"Debt payment",recvT:"Debt received",paid:"Paid",left:"Remaining",done:"Settled ✅",noDebt:"Nothing here.",debtFlow:"Debts",change:"Change amount (negative to reduce)",tooMuch:"More than what's left.",tooLow:"Less than what's already paid.",needPerson:"Write the person's name.",swap:"💱 Exchange (SYP ⇄ USD)",gave:"Amount exchanged",from:"From which currency?",got:"Amount received",swapped:"Exchange",cmp:"Compare months",carried:"Carried over",added:"Added",spent:"Spent",cat:"Category",diff:"Change",total:"Total",all:"All time",top:"Top spending",log:"History",date:"Date",save:"Save",cancel:"Cancel",syp:"SYP",paidS:"Paid in SYP",paidU:"Paid in USD",curS:"SYP",curU:"USD",what:"What did you buy?",proc:"Which procedure?",whatOpt:"What did you buy? (optional)",price:"Price",amount:"Amount",newBal:"Correct balance now",note:"Note (optional)",income:"Money added",adjust:"Balance edit",del:"Delete",sure:"Sure?",edit:"Edit",noRank:"No spending in this currency for this period.",noLog:"Nothing yet. Start by adding the money you have.",loading:"Loading your data…",local:"Data is saved in this browser only.",loadErr:"Couldn't load your data. Check your connection and reopen the page.",saveErr:"Not saved. Try again.",needName:"Write what you bought.",needProv:"Choose MTN or Syriatel.",needProc:"Write the procedure.",needAmt:"Enter a valid number."}};
 // name: 2 required, 1 optional, 0 none
 const C=[["grocery","🛒","البقالة","Groceries",2],["food","🍔","طعام جاهز","Takeaway food",2],["snack","☕","وجبات خفيفة ومشروبات ساخنة","Snacks & hot drinks",1],["taxi","🚕","سيارة أجرة","Taxi",0],["bus","🚌","المواصلات العامة","Public transport",0],["personal","👜","ملابس ومستلزمات عناية شخصية","Clothes & personal care",2],["care","🧴","عناية شخصية","Personal care",2],["shein","🛍️","SHEIN وماركات أخرى","SHEIN & other brands",2],["elec","🎧","إلكترونيات","Electronics",2],["meds","💊","أدوية","Medicines",2],["medical","🩺","إجراءات طبية","Medical procedures",2],["units","📱","وحدات","Mobile credit",0],["debts","💳","ديون","Debts",0],["other","📦","أشياء أخرى","Other",2]];
 const $=id=>document.getElementById(id);
 const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
-let openCat=null, lang=ls.get("lang")==="en"?"en":"ar", tx=[], col=null, ready=false, state="loading", rankCur="SYP", cur="SYP", ctx=null;
+let me=null, openCat=null, lang=ls.get("lang")==="en"?"en":"ar", tx=[], col=null, ready=false, state="loading", rankCur="SYP", cur="SYP", ctx=null;
 const t=k=>T[lang][k];
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
 const fmt=n=>"\u2066"+(n<0?"-":"")+Math.abs(n).toLocaleString("en-US",{maximumFractionDigits:2})+"\u2069";
@@ -185,6 +203,12 @@ function render(){
     $("f"+c).textContent=(m==="all"?"":t("carried")+": "+money(carried,c)+"\n")+t("added")+": "+money(inn,c)+"\n"+t("spent")+": "+money(out,c)+(sw?"\n"+t("swapped")+": "+money(sw,c):"")+(db?"\n"+t("debtFlow")+": "+money(db,c):"");
   });
   compare(months);
+  $("hello").textContent=t("hello")+(me&&me.name?" "+me.name:"")+" 🤍";
+  $("meMail").textContent=me?me.mail:"";
+  const wm=$("wipeM"),had=wm.value,data=[...new Set(tx.map(x=>x.date.slice(0,7)))].sort().reverse();
+  wm.replaceChildren(...(data.length?data.map(m=>new Option(monthName(m),m)):[new Option(t("noData"),"")]));
+  if(data.includes(had))wm.value=had;
+  $("wipe").disabled=!ready||!data.length;
   document.querySelector('#seg [data-c="SYP"]').textContent=t("syp");
   document.querySelectorAll("#seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===rankCur));
   const sums={};tx.filter(x=>spent(x)&&x.cur===rankCur&&inP(x)).forEach(x=>sums[catOf(x)]=(sums[catOf(x)]||0)+x.amount);
@@ -200,7 +224,7 @@ function render(){
     $("rank").replaceChildren(pie,...list.map(([k,v])=>{const c=cat(k),d=el("div",null,"item"),dot=el("i",null,"dot"),m=el("div");dot.style.background=color(k);m.append(el("span",c[1]+" "+c[lang==="ar"?2:3]),el("small",money(v,rankCur)));d.append(dot,m,el("b",Math.round(v/all*100)+"%"));return d}));
   }
   const rows=tx.filter(inP).sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);
-  $("log").replaceChildren(...(rows.length?rows.map(row):[el("p",t("noLog"),"mute")]));
+  renderLog(rows);
   ["owe","owed"].forEach(dir=>{
     const list=tx.filter(x=>x.type==="debt"&&x.dir===dir&&(round(x.amount-sum(paysOf(x.id)))>0||inP(x)||paysOf(x.id).some(inP))).sort((a,b)=>b.at-a.at);
     $(dir).replaceChildren(...(list.length?list.map(debtRow):[el("p",t("noDebt"),"mute")]));
@@ -216,6 +240,24 @@ function render(){
     $("catDue").replaceChildren(...(isDebt?[el("h3",t("due")),...(due.length?due.map(debtRow):[el("p",t("noDebt"),"mute")]),el("h3",t("donePays"))]:[]));
     $("catList").replaceChildren(...(items.length?items.map(row):[el("p",t("empty"),"mute")]));
   }
+}
+let logAll=false;const opened=new Set();
+function group(key,title,count,kids){
+  const d=el("details"),sum_=el("summary",title+" ("+count+")");d.append(sum_,...kids);d.open=opened.has(key);
+  d.ontoggle=()=>d.open?opened.add(key):opened.delete(key);return d;
+}
+function renderLog(rows){
+  const box=$("log");
+  if(!rows.length)return box.replaceChildren(el("p",t("noLog"),"mute"));
+  const out=[];
+  if(!logAll)out.push(el("h3",t("recent")),...rows.slice(0,5).map(row));
+  else{
+    const buy=rows.filter(x=>x.type==="exp");
+    if(buy.length)out.push(group("buy",t("gBuy"),buy.length,C.map(c=>{const l=buy.filter(x=>cat(x.cat)[0]===c[0]);return l.length?group("c-"+c[0],c[1]+" "+c[lang==="ar"?2:3],l.length,l.map(row)):null}).filter(Boolean)));
+    [["money","gMoney",["inc","adj"]],["swap","gSwap",["swap"]],["debt","gDebt",["debt","pay"]]].forEach(([k,name,types])=>{const l=rows.filter(x=>types.includes(x.type));if(l.length)out.push(group(k,t(name),l.length,l.map(row)))});
+  }
+  if(logAll||rows.length>5){const b=el("button",t(logAll?"lessBtn":"moreBtn"),"wide");b.type="button";b.onclick=()=>{logAll=!logAll;render()};out.push(b)}
+  box.replaceChildren(...out);
 }
 function compare(months){
   const exp=tx.filter(x=>spent(x)&&x.cur===rankCur), of=m=>exp.filter(x=>x.date.startsWith(m));
@@ -234,7 +276,7 @@ function compare(months){
   $("verdict").textContent=!ta&&!tb?"":ta===tb?t("same"):t(ta>tb?"more_":"less").replace("{m}",monthName(A))+"\n"+money(Math.abs(ta-tb),rankCur);
 }
 function actions(d,x,extra){
-  const ed=el("button",t("edit")),del=el("button",t("del"));
+  const ed=el("button","✏️"),del=el("button",t("del"));ed.setAttribute("aria-label",t("edit"));ed.title=t("edit");
   ed.onclick=()=>open(x,true);
   del.onclick=async()=>{if(!del.dataset.arm){del.dataset.arm=1;del.textContent=t("sure");return}try{await remove(x.id)}catch{alertLine()}};
   d.append(...(extra?[extra]:[]),ed,del);return d;
@@ -348,6 +390,16 @@ function backup(out){
   };
 }
 $("bkOut").onclick=()=>backup(true);$("bkIn").onclick=()=>backup(false);
+function disarm(){delete $("wipe").dataset.arm;$("wipe").textContent=t("wipeBtn")}
+$("wipeM").onchange=()=>{disarm();$("wipeMsg").textContent=""};
+$("wipe").onclick=async()=>{
+  const b=$("wipe"),m=$("wipeM").value;if(!m)return;
+  if(!b.dataset.arm){b.dataset.arm=1;b.textContent=t("wipeSure");return}
+  // debts still open, or paid in other months, stay so nothing is orphaned
+  const keep=monthItems(m).filter(x=>x.type==="debt"&&(round(x.amount-sum(paysOf(x.id)))>0||paysOf(x.id).some(p=>!p.date.startsWith(m))));
+  try{await writeMonth(m,keep);$("wipeMsg").textContent=t("wiped")}catch{$("wipeMsg").textContent=t("saveErr")}
+  disarm();
+};
 $("catClose").onclick=()=>$("catDlg").close();
 $("catDlg").onclose=()=>openCat=null;
 $("catAdd").onclick=()=>open({type:"exp",cat:openCat});
@@ -366,6 +418,7 @@ $("period").onchange=$("mA").onchange=$("mB").onchange=render;
 function show(tab){
   document.querySelectorAll("main section").forEach(e=>e.hidden=e.dataset.tab!==tab);
   document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===tab?"page":"false"));
+  $("periodL").hidden=tab==="me";
   scrollTo(0,0);
 }
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>show(b.dataset.go));
@@ -376,7 +429,7 @@ render();
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,updateProfile,updatePassword,reauthenticateWithCredential,EmailAuthProvider}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,onSnapshot}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyBudB5lcnTcGkRRChz7UjnxHzLWLLgo97g",authDomain:"masarifi-b4e14.firebaseapp.com",projectId:"masarifi-b4e14",storageBucket:"masarifi-b4e14.firebasestorage.app",messagingSenderId:"666354238665",appId:"1:666354238665:web:cc47f716af28a7e78d3918"}),auth=getAuth(app);
 // offline cache: writes are stored on the phone and uploaded when online
@@ -384,13 +437,21 @@ const store=initializeFirestore(app,{localCache:persistentLocalCache({tabManager
 const fail=e=>{const c=e.code||"";$("gErr").textContent=/invalid-credential|wrong-password|user-not-found|invalid-email|missing/.test(c)?t("eBad"):/email-already/.test(c)?t("eUsed"):/weak-password/.test(c)?t("eWeak"):/network/.test(c)?t("eNet"):t("eOther")+c};
 const creds=()=>[auth,$("em").value.trim(),$("pw").value];
 $("login").onsubmit=e=>{e.preventDefault();$("gErr").textContent="";signInWithEmailAndPassword(...creds()).catch(fail)};
-$("signUp").onclick=()=>{$("gErr").textContent="";createUserWithEmailAndPassword(...creds()).catch(fail)};
+const who=u=>{me={name:u.displayName||"",mail:u.email||""};$("meName").value=me.name;render()};
+$("signUp").onclick=()=>{$("gErr").textContent="";const name=$("nm").value.trim();createUserWithEmailAndPassword(...creds()).then(async c=>{if(name){await updateProfile(c.user,{displayName:name});who(c.user)}}).catch(fail)};
+$("nameForm").onsubmit=async e=>{e.preventDefault();const u=auth.currentUser;try{await updateProfile(u,{displayName:$("meName").value.trim()});who(u);$("nameMsg").textContent=t("saved")}catch(x){$("nameMsg").textContent=x.code==="auth/network-request-failed"?t("eNet"):t("saveErr")}};
+$("passForm").onsubmit=async e=>{e.preventDefault();const u=auth.currentUser,out=$("passMsg");out.textContent="";
+  if($("p1").value.length<6)return out.textContent=t("eWeak");
+  try{await reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,$("p0").value));await updatePassword(u,$("p1").value);$("passForm").reset();out.textContent=t("passOk")}
+  catch(x){const c=x.code||"";out.textContent=/invalid-credential|wrong-password|missing/.test(c)?t("eBad"):/network/.test(c)?t("eNet"):t("eOther")+c}};
 $("forgot").onclick=()=>sendPasswordResetEmail(auth,$("em").value.trim()).then(()=>$("gErr").textContent=t("sent"),fail);
 $("signOut").onclick=()=>signOut(auth);
 let stop=null;
 onAuthStateChanged(auth,user=>{
   if(stop)stop();stop=null;tx=[];ready=false;col=null;
   $("gate").hidden=!!user;
+  me=null;["nameMsg","passMsg","wipeMsg"].forEach(i=>$(i).textContent="");
+  if(user)who(user);
   if(!user){state="loading";render();return}
   $("pw").value="";
   const months=collection(store,"users",user.uid,"months"),key="synced-"+user.uid;
